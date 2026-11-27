@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Opeyemi Adeshina — AI, machine learning, automation and web development from Lagos, Nigeria.">
+  <meta name="theme-color" content="#0c0e0d">
+  <title>Opeyemi Adeshina — Building with intelligence</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c0e0d;
+      --panel: #141815;
+      --ink: #f1f3eb;
+      --muted: #a1aaa1;
+      --green: #c1f875;
+      --line: #2b332c;
+      --radius: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    body, button { font-family: Arial, Helvetica, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; cursor: pointer; }
+    ::selection { background: var(--green); color: var(--bg); }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    .skip-link { position: absolute; top: -60px; left: 16px; z-index: 5; padding: 10px 14px; background: var(--green); color: var(--bg); }
+    .skip-link:focus { top: 12px; }
+    .wrap { max-width: 1240px; margin: auto; padding: 0 48px; }
+    header { min-height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--line); }
+    .logo { font-size: 24px; font-weight: 800; letter-spacing: -1px; }
+    .logo span, h1 em { color: var(--green); font-style: normal; }
+    nav { display: flex; gap: 32px; color: #b5bcb4; font-size: 14px; }
+    nav a:hover, .text-link:hover { color: var(--green); }
+    .motion { border: 1px solid var(--line); border-radius: 30px; background: transparent; padding: 8px 15px; font-size: 13px; white-space: nowrap; }
+    .motion:hover { border-color: var(--green); }
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 24px; }
+    .eyebrow, .location, .tag, .visual-label, .float-label, .strip, .terminal, footer { font-family: monospace; }
+    .eyebrow { color: var(--green); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+    .name { margin: 22px 0 0; color: #d9dfd6; font-size: 20px; }
+    h1 { margin: 16px 0 24px; font-size: clamp(52px, 6.7vw, 88px); font-weight: 500; line-height: 1.03; letter-spacing: -5px; }
+    .intro { max-width: 480px; color: var(--muted); font-size: 17px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0; }
+    .button { display: inline-block; border: 1px solid #45513e; border-radius: 6px; padding: 12px 22px; background: transparent; font-size: 14px; font-weight: 600; }
+    .button:hover { filter: brightness(1.15); }
+    .primary { border-color: var(--green); background: var(--green); color: #151e10; }
+    .location { color: var(--muted); font-size: 13px; }
+    .visual { position: relative; display: grid; min-height: 460px; place-items: center; }
+    .visual::before { position: absolute; width: min(350px, 85%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(ellipse, #a5eb4120, transparent 68%); content: ""; }
+    .network { width: 100%; max-height: 450px; overflow: visible; }
+    .orbit { transform-origin: 250px 225px; animation: orbit 38s linear infinite; }
+    .orbit.reverse { animation-direction: reverse; animation-duration: 50s; }
+    .pulse { animation: pulse 4s ease-in-out infinite; }
+    .float-label { position: absolute; bottom: 24px; left: 2px; border-left: 2px solid var(--green); padding-left: 12px; color: #a5b59b; font-size: 12px; }
+    .visual-label { position: absolute; top: 12px; right: 0; color: #7b8b77; font-size: 12px; }
+    .strip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 21px 0; color: var(--muted); font-size: 13px; }
+    .strip span:first-child { color: var(--green); }
+    section { border-bottom: 1px solid var(--line); padding: 88px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+    h2 { margin: 12px 0 0; font-size: 42px; font-weight: 500; line-height: 1.15; letter-spacing: -1.8px; }
+    .section-note { max-width: 340px; margin: 0; color: var(--muted); }
+    .project { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); }
+    .project-copy { padding: 42px; background: var(--panel); }
+    .tag { display: inline-block; color: var(--green); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+    .project h3 { margin: 15px 0; font-size: 35px; letter-spacing: -1px; }
+    .project p, .about-copy p, .stack-item p { color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
+    .chips span { border: 1px solid #364032; border-radius: 4px; padding: 5px 10px; color: #c3cdbd; font: 12px monospace; }
+    details { margin-top: 24px; border-top: 1px solid #34412e; padding-top: 14px; }
+    summary { cursor: pointer; font-size: 14px; }
+    .farm-art { position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 40px; background: #bfe48f; color: #23371a; }
+    .wordmark { font-size: 23px; font-weight: 800; letter-spacing: -1px; }
+    .farm-art svg { width: 100%; max-height: 190px; margin: 20px 0; }
+    .farm-art small { font: 12px monospace; letter-spacing: 1px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
+    .about-copy p { font-size: 17px; }
+    .terminal { align-self: center; overflow: hidden; border: 1px solid #303b2d; border-radius: 10px; background: #111512; font-size: 14px; line-height: 1.9; }
+    .terminal-bar { border-bottom: 1px solid var(--line); padding: 12px 20px; background: #1b211b; color: #a0ac99; font-size: 12px; }
+    pre { margin: 0; padding: 24px; overflow-x: auto; color: #a8b6a1; white-space: pre-wrap; }
+    .terminal b { color: var(--green); font-weight: 400; }
+    .cursor { display: inline-block; width: 8px; height: 15px; background: var(--green); vertical-align: middle; animation: pulse 1.4s infinite; }
+    .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+    .stack-item { border-top: 1px solid #44503e; padding-top: 24px; }
+    .stack-item h3 { font-size: 18px; font-weight: 500; }
+    .stack-item p { font-size: 15px; }
+    .closing { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .closing h2 { max-width: 650px; font-size: 48px; }
+    .closing p { color: var(--muted); }
+    .closing .button { font: inherit; }
+    #copy-status { min-height: 24px; margin-top: 8px; color: var(--green); font-size: 13px; }
+    footer { display: flex; justify-content: space-between; gap: 25px; padding: 27px 0; color: var(--muted); font-size: 12px; }
+    body.paused *, body.paused *::before, body.paused *::after { animation-play-state: paused !important; }
+    body.paused { scroll-behavior: auto; }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+    @media (max-width: 800px) {
+      .wrap { padding: 0 24px; }
+      header { min-height: 78px; }
+      nav { gap: 18px; }
+      nav a:nth-child(2) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 0; padding-top: 50px; }
+      h1 { font-size: 64px; letter-spacing: -3px; }
+      .visual { min-height: 320px; margin-top: -8px; }
+      .strip { justify-content: flex-start; }
+      .project, .about-grid { grid-template-columns: 1fr; }
+      .about-grid { gap: 26px; }
+      .section-head { display: block; }
+      .section-note { margin-top: 20px; }
+      .project-copy, .farm-art { padding: 28px; }
+      .stack-grid { grid-template-columns: 1fr; gap: 12px; }
+      section { padding: 60px 0; }
+      .closing { display: block; }
+      .closing h2 { font-size: 38px; }
+      .closing .button { margin-top: 12px; }
+      h2 { font-size: 35px; }
+      .float-label { bottom: 0; }
+    }
+    @media (max-width: 400px) {
+      h1 { font-size: 54px; }
+      .motion { padding: 6px 9px; font-size: 12px; }
+      nav { gap: 12px; }
+      .actions { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#top" aria-label="Opeyemi home">oa<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a><a href="#about">About</a><a href="#stack">Stack</a>
+      </nav>
+      <button class="motion" id="motion" type="button" aria-pressed="false">Pause motion</button>
+    </header>
+    <main id="main">
+      <div class="hero" id="top">
+        <div>
+          <div class="eyebrow">AI / Machine learning / Web</div>
+          <p class="name">Hi, I'm Opeyemi Adeshina.</p>
+          <h1>Building with<br><em>intelligence.</em><br>For real life.</h1>
+          <p class="intro">I build web applications and automate workflows, while exploring how AI can solve everyday problems — starting with agriculture.</p>
+          <div class="actions">
+            <a class="button primary" href="#work">Explore my work</a>
+            <a class="button" href="https://github.com/Lureocreatives2" target="_blank" rel="noreferrer">Visit my GitHub</a>
+          </div>
+          <p class="location">Lagos, Nigeria &nbsp; / &nbsp; Learning. Building. Iterating.</p>
+        </div>
+        <div class="visual" aria-hidden="true">
+          <span class="visual-label">IDEAS → SYSTEMS → IMPACT</span>
+          <svg class="network" viewBox="0 0 500 450">
+            <defs><radialGradient id="glow"><stop stop-color="#d2ff9a"/><stop offset="1" stop-color="#75ad3d"/></radialGradient></defs>
+            <g stroke="#526c40" fill="none" stroke-width=".8">
+              <circle cx="250" cy="225" r="177" stroke-dasharray="2 8"/><circle cx="250" cy="225" r="137"/>
+              <g class="orbit">
+                <ellipse cx="250" cy="225" rx="177" ry="67" transform="rotate(-35 250 225)"/><ellipse cx="250" cy="225" rx="177" ry="67" transform="rotate(35 250 225)"/>
+                <path d="M73 225 175 70 370 120 426 249 315 384 119 344Z M175 70 315 384 370 120 119 344 426 249 73 225"/>
+                <g fill="#c1f875" stroke="none"><circle cx="73" cy="225" r="5"/><circle cx="175" cy="70" r="5"/><circle cx="370" cy="120" r="6"/><circle cx="426" cy="249" r="4"/><circle cx="315" cy="384" r="5"/><circle cx="119" cy="344" r="4"/></g>
+              </g>
+              <g class="orbit reverse"><ellipse cx="250" cy="225" rx="65" ry="177"/><path d="M250 48 105 310 395 310Z"/><circle cx="250" cy="48" r="5" fill="#c1f875"/></g>
+            </g>
+            <circle class="pulse" cx="250" cy="225" r="43" fill="url(#glow)"/>
+            <text x="250" y="231" text-anchor="middle" fill="#17270d" font-family="monospace" font-size="18">&lt;oa /&gt;</text>
+          </svg>
+          <span class="float-label">A curious mind.<br>A builder's approach.</span>
+        </div>
+      </div>
+      <div class="strip" aria-label="Technology highlights"><span>MY TOOLKIT</span><span>Python</span><span>React</span><span>Node.js</span><span>Laravel</span><span>SQL</span><span>n8n</span></div>
+      <section id="work">
+        <div class="section-head"><div><div class="eyebrow">Selected work</div><h2>Code with a purpose.</h2></div><p class="section-note">Turning a real problem into a working prototype, one iteration at a time.</p></div>
+        <article class="project">
+          <div class="project-copy">
+            <span class="tag">Agriculture · Working prototype</span><h3>FarmBridge</h3>
+            <p>A marketplace project built to help farmers reach buyers. I independently designed and developed the prototype, with a focus on product listings, verification, and a more reliable marketplace experience.</p>
+            <div class="chips"><span>React</span><span>Node / Express</span><span>Prisma</span><span>PostgreSQL</span></div>
+            <details><summary>Inside the project</summary><p>The project brings together farmer registration, product submission and admin review. My work has also included authentication flows, email OTP integration, and frontend/backend deployment.</p></details>
+          </div>
+          <div class="farm-art">
+            <div class="wordmark">FarmBridge<span style="font-weight:400"> /</span></div>
+            <svg viewBox="0 0 400 180" aria-hidden="true"><g fill="none" stroke="#355523" stroke-width="2"><path d="M0 160Q200-30 400 160M0 180Q200 0 400 180M20 190Q200 35 380 190M65 195Q200 70 335 195M110 195Q200 110 290 195"/><path d="M200 100V30M200 63Q160 60 165 25Q197 25 200 63M200 80Q240 75 237 42Q205 43 200 80"/><circle cx="325" cy="36" r="20"/></g></svg>
+            <small>CONNECTING FARMERS. CREATING POSSIBILITY.</small>
+          </div>
+        </article>
+      </section>
+      <section id="about" class="about-grid">
+        <div class="about-copy">
+          <div class="eyebrow">The person behind the code</div><h2>Curiosity drives me.<br>Building teaches me.</h2>
+          <p>I'm a Computer Science student at the University of the People, developing my skills across AI, machine learning, and full-stack web development.</p>
+          <p>My experience includes CRM and sales automation at Adiagha Global. I've completed IBM computer and hardware training and an AWS AI Practitioner challenge, alongside AWS machine learning training.</p>
+          <p>My long-term goal is to build useful AI tools for farmers and businesses in my community.</p>
+        </div>
+        <div class="terminal"><div class="terminal-bar">opeyemi / profile.py</div><pre><b>class</b> Builder:
+    name = <b>"Opeyemi Adeshina"</b>
+    based_in = <b>"Lagos, Nigeria"</b>
+    studying = <b>"Computer Science"</b>
+
+    focus = [
+        <b>"AI &amp; machine learning"</b>,
+        <b>"Workflow automation"</b>,
+        <b>"Web development"</b>
+    ]
+
+    mindset = <b>"Keep learning. Keep building."</b>
+
+<span style="color:#687a5e"># Turning curiosity into useful code</span>
+<span class="cursor" aria-hidden="true"></span></pre></div>
+      </section>
+      <section id="stack">
+        <div class="section-head"><div><div class="eyebrow">Tools &amp; interests</div><h2>From idea to implementation.</h2></div></div>
+        <div class="stack-grid">
+          <div class="stack-item"><span class="tag">Intelligence</span><h3>AI &amp; machine learning</h3><p>Python, AWS training, and a growing interest in practical AI applications for agriculture and business.</p></div>
+          <div class="stack-item"><span class="tag">Automation</span><h3>Workflows that work</h3><p>n8n, Python, REST APIs, and CRM automation to connect tools and reduce repetitive work.</p></div>
+          <div class="stack-item"><span class="tag">Development</span><h3>Web applications</h3><p>React, Node.js, Express, PHP, Laravel, SQL, Prisma, and Supabase.</p></div>
+        </div>
+      </section>
+      <section class="closing">
+        <div><div class="eyebrow">Always a work in progress</div><h2>Learning in public.<br>Building for possibility.</h2><p>AI, thoughtful software, and the problems worth solving.</p></div>
+        <div><button class="button primary" id="copy" type="button">Copy my short bio</button><div id="copy-status" role="status" aria-live="polite"></div></div>
+      </section>
+    </main>
+    <footer><span>Opeyemi Adeshina</span><span>Made of curiosity &amp; code. © <span id="year">2026</span></span></footer>
+  </div>
+  <script>
+    const motionButton = document.getElementById('motion');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = reducedMotion.matches;
+
+    function syncMotion() {
+      document.body.classList.toggle('paused', paused);
+      motionButton.textContent = paused ? 'Resume motion' : 'Pause motion';
+      motionButton.setAttribute('aria-pressed', String(paused));
+    }
+
+    syncMotion();
+    motionButton.addEventListener('click', () => {
+      paused = !paused;
+      syncMotion();
+    });
+
+    document.getElementById('year').textContent = String(new Date().getFullYear());
+    document.getElementById('copy').addEventListener('click', async () => {
+      const bio = 'CS student | AI/ML & web developer | Python, React, n8n | Building FarmBridge and practical AI solutions. Lagos, Nigeria.';
+      const status = document.getElementById('copy-status');
+      try {
+        await navigator.clipboard.writeText(bio);
+        status.textContent = 'Bio copied.';
+      } catch {
+        status.textContent = 'Clipboard unavailable. Bio: ' + bio;
+      }
+    });
+  </script>
+</body>
+</html>
