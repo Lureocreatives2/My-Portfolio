@@ -69,6 +69,15 @@
     .project p, .about-copy p, .stack-item p { color: var(--muted); }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
     .chips span { border: 1px solid #364032; border-radius: 4px; padding: 5px 10px; color: #c3cdbd; font: 12px monospace; }
+    .project-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 18px; }
+    .project-card { display: flex; flex-direction: column; min-height: 300px; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; background: var(--panel); transition: transform .25s, border-color .25s; }
+    .project-card:hover { transform: translateY(-4px); border-color: #61734d; }
+    .project-card h3 { margin: 12px 0 8px; font-size: 25px; letter-spacing: -.6px; }
+    .project-card p { margin: 0; color: var(--muted); }
+    .project-card .chips { margin-top: 18px; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: auto; padding-top: 24px; font-size: 14px; font-weight: 600; }
+    .project-links a { color: var(--green); }
+    .project-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
     details { margin-top: 24px; border-top: 1px solid #34412e; padding-top: 14px; }
     summary { cursor: pointer; font-size: 14px; }
     .farm-art { position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 40px; background: #bfe48f; color: #23371a; }
@@ -109,6 +118,7 @@
       .visual { min-height: 320px; margin-top: -8px; }
       .strip { justify-content: flex-start; }
       .project, .about-grid { grid-template-columns: 1fr; }
+      .project-list { grid-template-columns: 1fr; }
       .about-grid { gap: 26px; }
       .section-head { display: block; }
       .section-note { margin-top: 20px; }
@@ -187,6 +197,25 @@
             <small>CONNECTING FARMERS. CREATING POSSIBILITY.</small>
           </div>
         </article>
+        <div class="project-list" aria-label="More recent projects">
+          <article class="project-card">
+            <span class="tag">School management · Active development</span>
+            <h3>Edunaij School Portals</h3>
+            <p>A multi-tenant platform for Nigerian schools to manage admissions, classes, student records, assignments, and school administration.</p>
+            <div class="chips"><span>Python</span><span>Django</span><span>Multi-tenant</span></div>
+            <div class="project-links"><a href="https://github.com/Lureocreatives2/Edunaij-School-Portals" target="_blank" rel="noreferrer">View repository ↗</a></div>
+          </article>
+          <article class="project-card">
+            <span class="tag">AI / ML · Live demo</span>
+            <h3>Nigerian SMS Fraud Classifier</h3>
+            <p>A Streamlit app that detects locally relevant SMS scams using machine learning, text normalization, and rule-based checks.</p>
+            <div class="chips"><span>Python</span><span>Scikit-learn</span><span>Streamlit</span></div>
+            <div class="project-links">
+              <a href="https://github.com/Lureocreatives2/sms_fraud_model" target="_blank" rel="noreferrer">View repository ↗</a>
+              <a href="https://smsfraudmodel-j3.streamlit.app/" target="_blank" rel="noreferrer">Try live demo ↗</a>
+            </div>
+          </article>
+        </div>
       </section>
       <section id="about" class="about-grid">
         <div class="about-copy">
